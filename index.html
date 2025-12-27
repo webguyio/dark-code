@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Dark Code - A lightweight, 11KB syntax highlighter supporting 15+ languages with official Dracula theme colors. Zero dependencies, modern browsers, accessible.">
+	<meta name="keywords" content="syntax highlighter, dracula theme, code highlighting, javascript, typescript, python, php, lightweight, prism alternative, highlight.js alternative">
+	<meta name="author" content="webguyio">
+	<meta property="og:title" content="Dark Code - Lightweight Syntax Highlighter">
+	<meta property="og:description" content="11KB syntax highlighter with Dracula theme colors. 15+ languages, zero dependencies.">
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://webguyio.github.io/dark-code/">
+	<title>Dark Code - Lightweight Syntax Highlighter with Dracula Theme</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+		body {
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+			background: #1e1e1e;
+			color: #f8f8f2;
+			padding: 40px 20px;
+			line-height: 1.6;
+		}
+		.container {
+			max-width: 900px;
+			margin: 0 auto;
+		}
+		h1 {
+			font-size: 2.5rem;
+			color: #ff79c6;
+		}
+		h2 {
+			color: #8be9fd;
+			margin: 40px 0 20px;
+			font-size: 1.5rem;
+			border-bottom: 2px solid #44475a;
+			padding-bottom: 10px;
+		}
+		.intro h2 {
+			margin-top: 0;
+		}
+		h2.section-break {
+			margin-top: 60px;
+			color: #ff79c6;
+			border-bottom-color: #ff79c6;
+		}
+		h3 {
+			color: #8be9fd;
+			margin-top: 30px;
+			margin-bottom: 5px;
+		}
+		.subtitle {
+			color: #6272a4;
+			margin-top: 0;
+			margin-bottom: 20px;
+			font-size: 1.1rem;
+		}
+		p {
+			margin: 15px 0;
+		}
+		a {
+			color: #8be9fd;
+			text-decoration: none;
+		}
+		a:hover, a:focus {
+			text-decoration: underline;
+		}
+		.intro {
+			background: #282a36;
+			padding: 20px;
+			border-radius: 8px;
+			border-top-left-radius: 0;
+			border-bottom-left-radius: 0;
+			margin-bottom: 40px;
+			border-left: 4px solid #8be9fd;
+		}
+		.intro ul {
+			margin-left: 20px;
+			color: #f8f8f2;
+		}
+		.intro li {
+			margin-bottom: 5px;
+		}
+		.intro code {
+			background: #44475a;
+			padding: 2px 6px;
+			border-radius: 3px;
+			font-family: monospace;
+		}
+		.intro-code {
+			margin-top: 10px;
+			background: #44475a;
+			padding: 10px;
+			border-radius: 4px;
+		}
+		.encoder-textarea {
+			width: 100%;
+			height: 150px;
+			font-family: monospace;
+			padding: 10px;
+			background: #44475a;
+			color: #f8f8f2;
+			border: 1px solid #6272a4;
+			border-radius: 4px;
+			resize: vertical;
+		}
+		.encoder-btn {
+			margin: 10px 0;
+			padding: 8px 16px;
+			background: #ff79c6;
+			color: #282a36;
+			border: none;
+			border-radius: 4px;
+			cursor: pointer;
+			font-weight: 600;
+		}
+		.encoder-btn:hover {
+			background: #ff92d0;
+		}
+		.note {
+			font-size: 0.85em;
+			background: #44475a;
+			padding: 15px;
+			border-radius: 6px;
+			border-top-left-radius: 0;
+			border-bottom-left-radius: 0;
+			margin: 20px 0;
+			border-left: 4px solid #f1fa8c;
+		}
+		.note strong {
+			color: #f1fa8c;
+		}
+		.language-label {
+			display: inline-block;
+			background: #44475a;
+			color: #f1fa8c;
+			padding: 4px 12px;
+			border-radius: 4px;
+			font-size: 0.85rem;
+			margin-bottom: 10px;
+			font-weight: 600;
+		}
+		.language-label.partial {
+			background: #6272a4;
+			color: #f8f8f2;
+		}
+		.demo-section {
+			margin-bottom: 50px;
+		}
+		.partial-note {
+			color: #6272a4;
+			margin-bottom: 30px;
+		}
+		h3 + .language-label {
+			margin-top: 0;
+		}
+		.code-block {
+			margin-bottom: 30px;
+		}
+		pre {
+			margin: 0;
+		}
+		.footer {
+			margin-top: 60px;
+			padding-top: 20px;
+			border-top: 1px solid #44475a;
+			text-align: center;
+			color: #6272a4;
+			font-size: 0.9rem;
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<h1>Dark Code</h1>
+		<p class="subtitle">Lightweight syntax highlighter with official Dracula theme colors</p>
+
+		<div class="intro">
+			<h2>About</h2>
+			<p>A minimal, dependency-free syntax highlighter supporting 15+ languages with beautiful <a href="https://draculatheme.com/spec" target="_blank" rel="noopener">Dracula theme colors</a>. Perfect for documentation, blogs, and code examples.</p>
+			
+			<h3>Usage</h3>
+			<p>Include the script and wrap your code in <code>&lt;pre&gt;&lt;code&gt;</code> tags:</p>
+			<pre class="intro-code"><code>&lt;script src="dark-code.js"&gt;&lt;/script&gt;
+
+&lt;pre&gt;&lt;code&gt;
+function hello() {
+	console.log("Hello, world!");
+}
+&lt;/code&gt;&lt;/pre&gt;</code></pre>
+
+			<h3>Encoder</h3>
+			<p class="note"><strong>Security Note:</strong> Code must be HTML-encoded before placing it in <code>&lt;pre&gt;&lt;code&gt;</code> blocks to prevent XSS vulnerabilities.</p>
+			<p>Paste raw code below and it will automatically encode:</p>
+			<textarea id="code-encoder" class="encoder-textarea" placeholder="Paste raw code here... (automatically encodes as you type)"></textarea>
+
+			<h3>Features</h3>
+			<ul>
+				<li><strong>Tiny footprint:</strong> Just 11KB uncompressed (vs. 500KB+ for Highlight.js or Prism.js with similar language support)</li>
+				<li><strong>Zero dependencies:</strong> Pure vanilla JavaScript, no external libraries</li>
+				<li><strong>15+ languages:</strong> HTML, XML, CSS, JavaScript, TypeScript, Java, C#, PHP, Python, Bash, SQL, C/C++, Markdown, JSON, YAML, Apache/Nginx configs</li>
+				<li><strong>Official Dracula colors:</strong> WCAG 2.1 Level AA compliant color scheme (<a href="https://draculatheme.com/spec" target="_blank" rel="noopener">spec</a>)</li>
+				<li><strong>One-click copying:</strong> Code copy button with visual feedback</li>
+				<li><strong>Modern browsers:</strong> Safari 16.4+, Chrome 62+, Firefox 78+, Edge 90+</li>
+				<li><strong>SPA-friendly:</strong> Built-in duplicate prevention for dynamic content</li>
+			</ul>
+
+			<h3>Size</h3>
+			<p>Popular alternatives for comparison:</p>
+			<ul>
+				<li><strong>Dark Code:</strong> 11KB (15+ languages)</li>
+				<li><strong>Prism.js:</strong> ~2KB core + ~300-500 bytes per language + theme = 50-100KB typical</li>
+				<li><strong>Highlight.js:</strong> ~500KB minified for common languages (34 languages)</li>
+			</ul>
+			<p>Need more advanced features like line numbers, language autodetection, or 100+ languages? Check out <a href="https://prismjs.com/" target="_blank" rel="noopener">Prism.js</a> or <a href="https://highlightjs.org/" target="_blank" rel="noopener">Highlight.js</a>.</p>
+
+			<h3>GitHub</h3>
+			<p>Source code and documentation: <a href="https://github.com/webguyio/dark-code" target="_blank" rel="noopener">github.com/webguyio/dark-code</a></p>
+		</div>
+
+		<div class="note">
+			<strong>Browser Compatibility:</strong> This highlighter uses lookbehind assertions for optimal operator detection. Requires Safari 16.4+ (March 2022), Chrome 62+, Firefox 78+, or Edge 90+. Does not support Internet Explorer.
+		</div>
+
+		<h2 class="section-break">Fully Supported Languages</h2>
+		<p class="partial-note">At least, I hope so. Please <a href="https://github.com/webguyio/dark-code/issues" target="_blank" rel="noopener">report issues on GitHub</a>.</p>
+
+		<div class="demo-section">
+			<h3>HTML with Attributes & Special Tags</h3>
+			<div class="language-label">HTML</div>
+<pre><code>&lt;!-- HTML/XML Comments --&gt;
+&lt;div class="container" id="main" data-value="test"&gt;
+	&lt;a href="https://example.com" target="_blank"&gt;Link&lt;/a&gt;
+	&lt;img src="image.png" alt="Test" /&gt;
+	&lt;input type="text" placeholder="Enter text" /&gt;
+&lt;/div&gt;</code></pre>
+		</div>
+
+		<div class="demo-section">
+			<h3>XML with Declarations & CDATA</h3>
+			<div class="language-label">XML</div>
+<pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!-- XML Comment --&gt;
+&lt;root xmlns:custom="http://example.com/ns"&gt;
+	&lt;person id="123" type="employee"&gt;
+		&lt;name&gt;John Doe&lt;/name&gt;
+		&lt;age&gt;30&lt;/age&gt;
+		&lt;bio&gt;&lt;![CDATA[Contains &lt;special&gt; characters &amp; symbols]]&gt;&lt;/bio&gt;
+	&lt;/person&gt;
+	&lt;custom:metadata status="active" /&gt;
+&lt;/root&gt;</code></pre>
+		</div>
+
+		<div class="demo-section">
+			<h3>CSS with Selectors & At-Rules</h3>
+			<div class="language-label">CSS</div>
+<pre><code>/* CSS Block Comment */
+@import url('fonts.css');
+@media (max-width: 768px) {
+	.button {
+		background-color: #ff79c6;
+		padding: 10px 20px;
+		border-radius: 5px;
+	}
+}
+
+#header::before,
+.container > .item:hover {
+	content: "Hello";
+	color: rgba(255, 255, 255, 0.8);
+}
+
+@keyframes fadeIn {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}</code></pre>
+		</div>
+
+		<div class="demo-section">
+			<h3>JavaScript with Modern Syntax</h3>
+			<div class="language-label">JavaScript</div>
+<pre><code>// JavaScript line comment
+/* Multi-line comment
+   with more details */
+
+function calculateTotal(items) {
+	const tax = 0.08;
+	let total = 0;
+	
+	for (let i = 0; i &lt; items.length; i++) {
+		total += items[i].price;
+	}
+	
+	return total * (1 + tax);
+}
+
+const arrow = (x, y) =&gt; x + y;
+const regex = /^[a-z]+$/gi;
+const template = `Total: ${result}`;
+
+class ShoppingCart {
+	constructor(items) {
+		this.items = items;
+	}
+	
+	async checkout() {
+		try {
+			const result = await calculateTotal(this.items);
+			console.log("Total:", result);
+			return result;
+		} catch (error) {
+			throw new Error("Checkout failed");
+		}
+	}
+}</code></pre>
+		</div>
+
+		<div class="demo-section">
+			<h3>TypeScript with Type Annotations</h3>
+			<div class="language-label">TypeScript</div>
+<pre><code>// TypeScript with types and interfaces
+interface User {
+	id: number;
+	name: string;
+	email: string;
+	active: boolean;
+}
+
+type UserRole = 'admin' | 'user' | 'guest';
+
+class UserService {
+	private users: User[] = [];
+	
+	async getUser(id: number): Promise&lt;User | null&gt; {
+		const user = this.users.find(u =&gt; u.id === id);
+		return user ?? null;
+	}
+	
+	createUser(name: string, email: string, role: UserRole): User {
+		const user: User = {
+			id: Date.now(),
+			name,
+			email,
+			active: true
+		};
+		this.users.push(user);
+		return user;
+	}
+}</code></pre>
+		</div>
+
+		<div class="demo-section">
+			<h3>Java with Classes & Generics</h3>
+			<div class="language-label">Java</div>
+<pre><code>// Java class with generics
+package com.example.app;
+
+import java.util.*;
+
+/**
+ * User repository class
+ */
+public class UserRepository&lt;T extends User&gt; {
+	private List&lt;T&gt; users = new ArrayList&lt;&gt;();
+	private static final int MAX_USERS = 1000;
+	
+	public synchronized void addUser(T user) {
+		if (users.size() &lt; MAX_USERS) {
+			users.add(user);
+		} else {
+			throw new IllegalStateException("Maximum users reached");
+		}
+	}
+	
+	public Optional&lt;T&gt; findById(int id) {
+		return users.stream()
+			.filter(u -&gt; u.getId() == id)
+			.findFirst();
+	}
+	
+	@Override
+	public String toString() {
+		return "UserRepository{users=" + users.size() + "}";
+	}
+}</code></pre>
+		</div>
+
+		<div class="demo-section">
+			<h3>C# with .NET and LINQ</h3>
+			<div class="language-label">C#</div>
+<pre><code>// C# with modern features
+using System;
+using System.Linq;
+using System.Collections.Generic;
+
+namespace MyApp.Services
+{
+	/// &lt;summary&gt;
+	/// User service with async operations
+	/// &lt;/summary&gt;
+	public class UserService
+	{
+		private readonly List&lt;User&gt; _users = new();
+		private readonly object _lock = new();
+		
+		public event EventHandler&lt;UserEventArgs&gt; UserAdded;
+		
+		public async Task&lt;User&gt; GetUserAsync(int id)
+		{
+			await Task.Delay(100);
+			
+			lock (_lock) {
+				return _users.FirstOrDefault( u =&gt; u.Id == id );
+			}
+		}
+		
+		public void AddUser(User user)
+		{
+			if (user == null)
+				throw new ArgumentNullException(nameof(user));
+			
+			_users.Add(user);
+			UserAdded?.Invoke(this, new UserEventArgs { User = user });
+		}
+		
+		public IEnumerable&lt;User&gt; GetActiveUsers() =&gt;
+			_users.Where(u =&gt; u.IsActive)
+			      .OrderBy(u =&gt; u.Name);
+	}
+	
+	public record User
+	{
+		public int Id { get; init; }
+		public string Name { get; set; }
+		public bool IsActive { get; set; } = true;
+	}
+	
+	public class UserEventArgs : EventArgs
+	{
+		public User User { get; set; }
+	}
+}</code></pre>
+		</div>
+
+		<div class="demo-section">
+			<h3>PHP with WordPress Code</h3>
+			<div class="language-label">PHP</div>
+<pre><code>&lt;?php
+namespace App\Controllers;
+
+/**
+ * User Controller class
+ */
+class User_Controller {
+	private $db;
+	const MAX_USERS = 100;
+	
+	public function __construct( $database ) {
+		$this-&gt;db = $database;
+	}
+	
+	public function get_user( $id ) {
+		$query = "SELECT * FROM users WHERE id = %d";
+		$result = $wpdb-&gt;get_results( $wpdb-&gt;prepare( $query, $id ) );
+		
+		if ( ! $result ) {
+			wp_die( 'Query failed' );
+		}
+		
+		return $result;
+	}
+	
+	public static function validate_email( $email ) {
+		return filter_var( $email, FILTER_VALIDATE_EMAIL );
+	}
+}
+
+$user = new User_Controller( $wpdb );
+echo esc_html( $user-&gt;get_name() );
+?&gt;</code></pre>
+		</div>
+
+		<div class="demo-section">
+			<h3>Python with Decorators & Type Hints</h3>
+			<div class="language-label">Python</div>
+<pre><code># Python comment
+def fibonacci( n ):
+	"""Calculate fibonacci number"""
+	if n &lt;= 1:
+		return n
+	else:
+		return fibonacci( n - 1 ) + fibonacci( n - 2 )
+
+@decorator
+@staticmethod
+class DataProcessor:
+	MAX_ITEMS = 1000
+	
+	def __init__( self, data ):
+		self.data = data
+		self._cache = {}
+	
+	def process( self ):
+		result = []
+		for item in self.data:
+			if item is not None and item &gt; 0:
+				result.append( item * 2 )
+		return result
+	
+	def filter_data( self ):
+		return [x for x in self.data if x is not None]
+
+# Lambda function
+square = lambda x: x ** 2
+
+# String operations
+text = 'Hello'
+formatted = f"Value: {text}"</code></pre>
+		</div>
+
+		<div class="demo-section">
+			<h3>Shell/Bash Scripts</h3>
+			<div class="language-label">Bash</div>
+<pre><code>#!/bin/bash
+# Shell script comment
+
+CONFIG_FILE="config.txt"
+
+if [ -f "$CONFIG_FILE" ]; then
+	echo "Config found"
+	source "$CONFIG_FILE"
+else
+	echo "Config not found"
+	exit 1
+fi
+
+for file in *.log; do
+	echo "Processing $file"
+	cat "$file" | grep "ERROR" &gt;&gt; errors.log
+done
+
+while read line; do
+	echo "$line"
+done &lt; input.txt
+
+# Test variables
+export PATH=$PATH:/usr/local/bin
+MY_VAR=${MY_VAR:-"default"}</code></pre>
+		</div>
+
+		<div class="demo-section">
+			<h3>SQL Queries</h3>
+			<div class="language-label">SQL</div>
+<pre><code>-- SQL comment
+/* Multi-line SQL comment */
+
+SELECT users.name, orders.total, COUNT(*) as order_count
+FROM users
+INNER JOIN orders ON users.id = orders.user_id
+WHERE orders.status = 'completed'
+	AND orders.total &gt; 100
+	AND orders.date IS NOT NULL
+GROUP BY users.id
+HAVING order_count &gt; 5
+ORDER BY orders.total DESC
+LIMIT 10 OFFSET 20;
+
+-- Database operations
+CREATE TABLE products (
+	id INTEGER PRIMARY KEY,
+	name VARCHAR(255) NOT NULL,
+	price DECIMAL(10,2) DEFAULT 0.00
+);
+
+INSERT INTO products (name, price) VALUES ('Widget', 19.99);
+UPDATE products SET price = 24.99 WHERE id = 1;
+DELETE FROM products WHERE price &lt; 10;</code></pre>
+		</div>
+
+		<div class="demo-section">
+			<h3>C/C++ Code</h3>
+			<div class="language-label">C/C++</div>
+<pre><code>// C/C++ comment
+/* Block comment */
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+typedef struct {
+	int id;
+	char name[50];
+	float balance;
+} User;
+
+int main(void) {
+	unsigned int count = 0;
+	User *user = (User*)malloc(sizeof(User));
+	
+	if (user == NULL) {
+		fprintf(stderr, "Memory allocation failed\n");
+		return 1;
+	}
+	
+	user-&gt;id = 1;
+	printf("Hello, World!\n");
+	
+	for (int i = 0; i &lt; 10; i++) {
+		count++;
+	}
+	
+	free(user);
+	return 0;
+}</code></pre>
+		</div>
+
+		<div class="demo-section">
+			<h3>JSON Data</h3>
+			<div class="language-label">JSON</div>
+<pre><code>{
+	"name": "John Doe",
+	"age": 30,
+	"email": "john@example.com",
+	"active": true,
+	"balance": 1234.56,
+	"roles": ["admin", "user"],
+	"metadata": {
+		"created": "2024-01-01",
+		"updated": null,
+		"preferences": {
+			"theme": "dark",
+			"notifications": true
+		}
+	}
+}</code></pre>
+		</div>
+
+		<div class="demo-section">
+			<h3>YAML Configuration</h3>
+			<div class="language-label">YAML</div>
+<pre><code># YAML configuration file
+version: '3.8'
+
+services:
+	web:
+		image: nginx:latest
+		ports:
+			- "80:80"
+			- "443:443"
+		environment:
+			- NODE_ENV=production
+			- DEBUG=false
+		volumes:
+			- ./config:/etc/nginx/conf.d
+		restart: always
+	
+	database:
+		image: postgres:14
+		environment:
+			POSTGRES_DB: myapp
+			POSTGRES_USER: admin
+			POSTGRES_PASSWORD: secret
+		ports:
+			- "5432:5432"
+
+settings:
+	enabled: yes
+	debug: no
+	max_connections: 100
+	timeout: 30</code></pre>
+		</div>
+
+		<div class="demo-section">
+			<h3>Apache Configuration & .htaccess</h3>
+			<div class="language-label">Apache</div>
+<pre><code># Apache configuration
+&lt;VirtualHost *:80&gt;
+	ServerName example.com
+	ServerAlias www.example.com
+	DocumentRoot /var/www/html
+
+	&lt;Directory /var/www/html&gt;
+		Options Indexes FollowSymLinks
+		AllowOverride All
+		Require all granted
+	&lt;/Directory&gt;
+
+	ErrorLog ${APACHE_LOG_DIR}/error.log
+	CustomLog ${APACHE_LOG_DIR}/access.log combined
+&lt;/VirtualHost&gt;
+
+# .htaccess rewrite rules
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# WordPress permalinks
+RewriteBase /
+RewriteRule ^index\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.php [L]
+
+# Security headers
+Header set X-Frame-Options "SAMEORIGIN"
+Header set X-Content-Type-Options "nosniff"</code></pre>
+		</div>
+
+		<div class="demo-section">
+			<h3>Nginx Configuration</h3>
+			<div class="language-label">Nginx</div>
+<pre><code># Nginx configuration
+server {
+	listen 80;
+	listen [::]:80;
+	server_name example.com www.example.com;
+	root /var/www/html;
+	index index.html index.php;
+	
+	location / {
+		try_files $uri $uri/ =404;
+	}
+	
+	location ~ \.php$ {
+		fastcgi_pass unix:/run/php/php8.1-fpm.sock;
+		fastcgi_index index.php;
+		include fastcgi_params;
+	}
+	
+	error_page 404 /404.html;
+	error_page 500 502 503 504 /50x.html;
+	
+	access_log /var/log/nginx/access.log;
+	error_log /var/log/nginx/error.log;
+}</code></pre>
+		</div>
+
+		<div class="demo-section">
+			<h3>Go with Goroutines & Channels</h3>
+			<div class="language-label">Go</div>
+<pre><code>// Go with concurrency features
+package main
+
+import (
+	"fmt"
+	"sync"
+	"time"
+)
+
+type User struct {
+	ID    int
+	Name  string
+	Email string
+}
+
+func NewUser( name, email string ) *User {
+	return &amp;User{
+		ID:    0,
+		Name:  name,
+		Email: email,
+	}
+}
+
+func ( u *User ) Activate() error {
+	if len( u.Name ) == 0 {
+		return fmt.Errorf( "name cannot be empty" )
+	}
+	fmt.Printf( "User %s activated\n", u.Name )
+	return nil
+}
+
+func processUsers( users chan *User, wg *sync.WaitGroup ) {
+	defer wg.Done()
+	
+	for user := range users {
+		go user.Activate()
+		time.Sleep( 100 * time.Millisecond )
+	}
+}
+
+func main() {
+	users := make( chan *User, 10 )
+	var wg sync.WaitGroup
+	
+	wg.Add( 1 )
+	go processUsers( users, &amp;wg )
+	
+	// Create and send users
+	names := []string{"Alice", "Bob", "Charlie"}
+	for _, name := range names {
+		user := NewUser( name, fmt.Sprintf( "%s@example.com", name ) )
+		users &lt;- user
+	}
+	
+	close( users )
+	wg.Wait()
+}</code></pre>
+		</div>
+
+		<h2 class="section-break">Partially Supported Languages</h2>
+		<p class="partial-note">These languages work reasonably well with current patterns but may have some visual quirks or missing features.</p>
+
+		<div class="demo-section">
+			<h3>Markdown Documentation (75% Support)</h3>
+			<div class="language-label partial">Markdown - Partial</div>
+<pre><code># Main Heading
+## Subheading
+### Sub-subheading
+
+This is a paragraph with **bold text** and *italic text*.
+You can also use `inline code` for technical terms.
+
+## Lists
+
+Unordered list:
+- First item
+- Second item
+- Third item
+
+Ordered list:
+1. First step
+2. Second step
+3. Third step
+
+## Links and Code
+
+Check out the [official docs](https://example.com) for more info.
+
+```javascript
+function example() {
+	console.log("Code blocks work too!");
+}
+```
+
+## Emphasis
+
+**This is bold** and *this is italic*.
+You can also combine ***bold and italic***.</code></pre>
+		</div>
+
+		<div class="demo-section">
+			<h3>Ruby (75% Support)</h3>
+			<div class="language-label partial">Ruby - Partial</div>
+			<div class="note">
+				<strong>Limitations:</strong> Missing Ruby-specific keywords like <code>begin</code>, <code>rescue</code>, <code>ensure</code>, <code>module</code>. Symbols <code>:symbol</code> highlight as text. String interpolation works like template literals.
+			</div>
+<pre><code># Ruby class example
+class User
+	attr_accessor :name, :email
+	
+	def initialize( name, email )
+		@name = name
+		@email = email
+		@active = true
+	end
+	
+	def activate
+		@active = true
+		puts "User #{@name} activated"
+	end
+	
+	def self.find( id )
+		# Database lookup
+		return User.new( "John", "john@example.com" )
+	end
+end
+
+user = User.new( "Jane", "jane@example.com" )
+user.activate if user.respond_to?( :activate )</code></pre>
+		</div>
+
+		<div class="demo-section">
+			<h3>Rust (60% Support)</h3>
+			<div class="language-label partial">Rust - Partial</div>
+			<div class="note">
+				<strong>Limitations:</strong> Missing Rust-specific keywords like <code>mut</code>, <code>ref</code>, <code>unsafe</code>, <code>loop</code>, <code>where</code>, <code>dyn</code>, <code>crate</code>. Lifetime annotations <code>'a</code> and macros <code>println!</code> highlight as text. References <code>&amp;</code>, <code>&amp;mut</code> work as operators.
+			</div>
+<pre><code>// Rust struct and implementation
+struct User {
+	id: u32,
+	name: String,
+	email: String,
+}
+
+impl User {
+	fn new( id: u32, name: String, email: String ) -&gt; Self {
+		User { id, name, email }
+	}
+	
+	fn activate( &amp;self ) -&gt; Result&lt;(), String&gt; {
+		if self.name.is_empty() {
+			return Err( "Name cannot be empty".to_string() );
+		}
+		println!( "User {} activated", self.name );
+		Ok( () )
+	}
+}
+
+fn main() {
+	let user = User::new( 1, "John".to_string(), "john@example.com".to_string() );
+	match user.activate() {
+		Ok( _ ) =&gt; println!( "Success" ),
+		Err( e ) =&gt; eprintln!( "Error: {}", e ),
+	}
+}</code></pre>
+		</div>
+
+		<h2 class="section-break">Edge Cases & Stress Testing</h2>
+		<p class="partial-note">Real-world messy code with mixed languages, nested patterns, and challenging syntax to stress-test the highlighter.</p>
+
+		<div class="demo-section">
+			<h3>Kitchen Sink - Everything At Once</h3>
+			<div class="language-label">Mixed</div>
+			<div class="note">
+				<strong>Limitations:</strong> This kitchen sink demo intentionally combines multiple languages and edge cases to stress-test the highlighter. Some highlighting issues are known limitations of regex-based syntax highlighting (e.g., strings containing regex-like patterns, mixed language contexts). This helps identify areas for future improvement.
+			</div>
+<pre><code>&lt;!-- HTML with inline JavaScript and CSS --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;style&gt;
+	/* CSS comment with &quot;strings&quot; and &#39;quotes&#39; */
+	.class { color: #ff79c6; content: &quot;*not markdown*&quot;; }
+&lt;/style&gt;
+&lt;script&gt;
+	// JavaScript with regex, strings, operators
+	const regex = /\*\w+\*/g; // asterisks in regex
+	let user = { name: &quot;O&#39;Brien&quot;, role: &quot;*admin*&quot; };
+	const multiply = 5 * 3; // multiplication operator
+&lt;/script&gt;
+
+&lt;?php
+// PHP with HTML, SQL, and strings
+$query = &quot;SELECT * FROM users WHERE name = &#39;O\&#39;Brien&#39;&quot;;
+echo &quot;&lt;div class=&#39;test&#39;&gt;Mixed $variable content&lt;/div&gt;&quot;;
+?&gt;
+
+# Python with decorators and f-strings
+@decorator
+def test():
+	&quot;&quot;&quot;Docstring with &#39;quotes&#39; and *asterisks*&quot;&quot;&quot;
+	path = &quot;/home/user/*files*&quot;  # Not markdown
+	return f&quot;Value: {5 * 3} and {&#39;nested&#39;}&quot;
+
+/* C/C++ pointers vs multiplication */
+int *ptr = &amp;value;  // pointer declaration
+result = a * b;     // multiplication
+User *user = (User*)malloc(sizeof(User));
+
+-- SQL with strings and comments
+SELECT * FROM users WHERE name = &#39;O&#39;&#39;Brien&#39; -- SQL comment
+/* Block comment with &#39;quotes&#39; */
+
+# YAML with special characters
+key: &quot;value with *asterisks* and &#39;quotes&#39;&quot;
+path: /home/user/*files*
+
+# Markdown patterns that shouldn&#39;t trigger elsewhere
+This is *italic* and **bold** text.
+- List item with `code`
+[Link](url) and more **text**.
+
+// More edge cases
+const str = &quot;string with \&quot; escaped quotes and * asterisks *&quot;;
+const template = `Template with ${var} and \`backticks\``;
+const arr = [1, 2, 3]; // array vs generic &lt;T&gt;
+if (a &lt; b &amp;&amp; c &gt; d) { /* comparison operators */ }</code></pre>
+		</div>
+
+		<div class="footer">
+			<p>Dark Code Syntax Highlighter | <a href="https://github.com/webguyio/dark-code" target="_blank" rel="noopener">GitHub</a></p>
+		</div>
+	</div>
+
+<script src="dark-code.js"></script>
+<script>
+	document.getElementById('code-encoder').addEventListener('input', function(e) {
+		const cursorPos = this.selectionStart;
+		const raw = this.value;
+		const encoded = raw
+			.replace(/&/g, '&amp;')
+			.replace(/</g, '&lt;')
+			.replace(/>/g, '&gt;')
+			.replace(/"/g, '&quot;')
+			.replace(/'/g, '&#39;');
+		if (encoded !== raw) {
+			this.value = encoded;
+			this.setSelectionRange(cursorPos, cursorPos);
+		}
+	});
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+	"name": "dark-code",
+	"version": "0.1.0",
+	"description": "Lightweight syntax highlighter with Dracula theme colors",
+	"main": "dark-code.min.js",
+	"files": ["dark-code.js", "dark-code.min.js", "readme.md"],
+	"homepage": "https://github.com/webguyio/dark-code",
+	"bugs": {
+		"url": "https://github.com/webguyio/dark-code/issues"
+	},
+	"keywords": ["highlight", "syntax", "code", "colors", "dark", "dracula"],
+	"author": "webguyio",
+	"license": "Unlicense",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/webguyio/dark-code"
+	}
+}
